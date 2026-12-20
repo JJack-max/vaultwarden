@@ -1,9 +1,6 @@
 FROM docker.io/vaultwarden/server:latest
 
-# 将你 GitHub 仓库里的自定义脚本复制进镜像
-COPY custom-entrypoint.sh /custom-entrypoint.sh
-
-# 赋予执行权限（OpenShift 随机非 root UID 属于 root 组 GID 0，需保证组可执行）
-RUN chmod 755 /custom-entrypoint.sh
+RUN printf '#!/bin/sh\necho "=================================================="\necho " Starting Custom Vaultwarden built on OpenShift!  "\necho "=================================================="\nexec /start.sh\n' > /custom-entrypoint.sh && \
+    chmod 755 /custom-entrypoint.sh
 
 ENTRYPOINT ["/custom-entrypoint.sh"]
